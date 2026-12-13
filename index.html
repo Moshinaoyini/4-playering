@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>10 ta mini o’yin</title>
+<meta name="claude:search" content="Telefon yoki planshetda 1 dan 4 kishigacha o’ynaladigan 10 ta mini o’yin to’plami: barmoq poygasi, reaksiya, nishon, hisob-kitob, rang aldovi, to’xtatish va boshqalar. Menyu orqali o’yinchilar soni va o’yin tanlanadi. Party game kabi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<style>
+:root{--bg:#f3f1ec;--ink:#1c1b19;--c1:#e4572e;--c2:#2e86de;--c3:#2bb673;--c4:#f2b01e;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--ink:#f4f2ee;--card:#25232a}}
+:root[data-theme="dark"]{--bg:#17161a;--ink:#f4f2ee;--card:#25232a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow:hidden;touch-action:none}
+#app{height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:6px}
+#app.h1{grid-template:1fr 2.4fr/1fr 1fr 1fr}#app.h1 .zone.me{grid-column:1/-1}
+#app.h3{grid-template:1fr 2.4fr/1fr 1fr 1fr}#app.h3 .zone.bot{grid-column:1/-1}
+.zone.bot{order:0;pointer-events:none}.zone.me{order:1}
+.bot .qa{display:none!important}.qm .bot .num{font-size:40px}
+.zone{position:relative;border-radius:22px;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform .06s,opacity .2s,filter .2s;touch-action:none}
+.zone.hit{transform:scale(.97)}
+.zone[data-p="0"]{background:var(--c1)}.zone[data-p="1"]{background:var(--c2)}
+.zone[data-p="2"]{background:var(--c3)}.zone[data-p="3"]{background:var(--c4);color:#2a2000}
+.box{display:flex;flex-direction:column;align-items:center;width:100%;padding:6px}
+.flip .box{transform:rotate(180deg)}
+.name{font-size:15px;font-weight:700;opacity:.9}
+.num{font-size:60px;font-weight:800;line-height:1;margin:4px 0}
+.qm .num{font-size:26px;margin:0 0 4px}
+.bar{position:absolute;left:0;bottom:0;height:8px;background:rgba(255,255,255,.75);width:0}
+.zone.wait{filter:brightness(.55) saturate(.7)}.zone.out{opacity:.4}
+.dot{position:absolute;width:62px;height:62px;border-radius:50%;background:#fff;border:6px solid rgba(0,0,0,.25);display:none;z-index:2}
+.target .dot{display:block}.target .num{opacity:.35}
+.qa{display:none;background:var(--card);color:var(--ink);border-radius:16px;padding:8px;width:94%;text-align:center}
+.qm .qa{display:block}
+.q{font-size:30px;font-weight:800;margin-bottom:6px;min-height:36px}
+.opts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.o{flex:1;min-width:52px;font-size:22px;font-weight:700;padding:10px 4px;border-radius:12px;background:rgba(128,128,128,.22);color:var(--ink)}
+.track{position:relative;height:28px;border-radius:8px;background:linear-gradient(90deg,#ddd 20%,#c8e6c9 20% 35%,#81c784 35% 44%,#2f9e44 44% 56%,#81c784 56% 65%,#c8e6c9 65% 80%,#ddd 80%);margin:8px 0}
+.m{position:absolute;top:-3px;bottom:-3px;width:7px;margin-left:-3px;background:#1c1b19;border-radius:4px}
+#mid{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5}
+#panel{pointer-events:auto;touch-action:pan-y;overflow-y:auto;max-height:88vh;background:var(--card);color:var(--ink);border-radius:26px;padding:20px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);width:min(340px,92vw)}
+#panel h1{margin:0 0 6px;font-size:24px}
+#panel p{margin:0 0 10px;font-size:14px;line-height:1.4;opacity:.8}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:16px;background:var(--ink);color:var(--bg);border:0;border-radius:14px;padding:10px 14px;margin-top:7px;cursor:pointer;text-align:left}
+.btn small{display:block;font-weight:400;font-size:12.5px;opacity:.75;margin-top:2px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);text-align:center}
+.seg{display:flex;gap:6px;margin-bottom:6px}
+.seg button{flex:1;font:inherit;font-weight:800;font-size:20px;padding:8px 0;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+#count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;font-size:130px;font-weight:800;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6);pointer-events:none;z-index:4}
+#count.small{font-size:36px;padding:0 20px}
+#timer{position:fixed;top:calc(env(safe-area-inset-top,0px) + 4px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;padding:4px 14px;border-radius:14px;z-index:6;font-size:16px}
+#back{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:3px solid var(--bg);background:var(--ink);color:var(--bg);font-size:18px;z-index:6;cursor:pointer}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="count"></div><div id="timer" class="hidden"></div>
+<button id="back" class="hidden" aria-label="Menyu">☰</button>
+<div id="mid"><div id="panel"></div></div>
+<script>
+const names=['1-o’yinchi','2-o’yinchi','3-o’yinchi','4-o’yinchi'];
+const G=[
+ ['race','Barmoq poygasi','O’z rangingizni bosing, 40 ga birinchi yetgan yutadi'],
+ ['tap10','10 soniya','10 soniyada kim ko’p bosadi'],
+ ['react','Reaksiya','Ekran yorishganda birinchi bosing (5 raund)'],
+ ['target','Nishon','Oq doirani bosing, 20 soniya'],
+ ['stop','To’xtat!','Chiziqni yashil o’rtada to’xtating (5 urinish)'],
+ ['math','Tez hisob','To’g’ri javobni toping, 30 soniya'],
+ ['stroop','Rang aldovi','So’z qanday rangda yozilgan?'],
+ ['bigger','Qaysi katta?','Katta sonni tez toping'],
+ ['parity','Juft yoki toq','Sonni tez aniqlang'],
+ ['odd','Boshqasini top','Farq qiluvchi rasmni toping']
+];
+const QZ=['math','stroop','bigger','parity','odd'];
+const app=document.getElementById('app'),panel=document.getElementById('panel'),mid=document.getElementById('mid');
+const countEl=document.getElementById('count'),timerEl=document.getElementById('timer'),back=document.getElementById('back');
+let HC=2,N=4,D=1,mode=null,B=[],scores=[],running=false,locked=[],goNow=false,roundDone=false,round=0,tmo,tick,raf,att=[],ph=[],timeLeft=0;
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+for(let i=0;i<4;i++){
+  app.insertAdjacentHTML('beforeend',`<div class="zone" data-p="${i}"><div class="box"><span class="name">${names[i]}</span><span class="num">0</span><div class="qa"><div class="q"></div><div class="opts"></div></div></div><span class="bar"></span><span class="dot"></span></div>`);
+}
+const zones=[...document.querySelectorAll('.zone')];
+const act=()=>zones.slice(0,N);
+
+function layout(){
+  N=HC<=3?4:HC;app.className='h'+HC;
+  zones.forEach((z,i)=>{
+    z.classList.toggle('hidden',i>=N);
+    z.classList.toggle('bot',i>=HC);
+    z.classList.toggle('me',i<HC);
+    z.classList.toggle('flip',HC===1?false:HC===4?i<2:i>=HC);
+    z.classList.remove('wait','out','target');
+    z.querySelector('.name').textContent=i<HC?names[i]:'🤖 Bot '+(i-HC+1);
+  });
+}
+function say(t,small){countEl.className=small?'small':'';countEl.textContent=t;countEl.style.display=t?'flex':'none'}
+function render(goal){
+  act().forEach((z,i)=>{
+    z.querySelector('.num').textContent=scores[i];
+    z.querySelector('.bar').style.width=goal?Math.min(100,scores[i]/goal*100)+'%':'0';
+  });
+}
+function stopAll(){
+  running=false;B.forEach(clearTimeout);B=[];clearTimeout(tmo);clearInterval(tick);cancelAnimationFrame(raf);
+  say('');timerEl.classList.add('hidden');back.classList.add('hidden');app.classList.remove('qm');
+}
+function showMenu(){
+  stopAll();mode=null;scores=[0,0,0,0];layout();render();
+  panel.innerHTML='<h1>10 ta mini o’yin</h1><p>Nechta odam o’ynaydi? bo’sh o’rinlarga botlar qo’shiladi (4 tagacha).</p><div class="seg">'+[1,2,3,4].map(n=>`<button data-n="${n}" class="${n===HC?'on':''}">${n}</button>`).join('')+'</div><p>Botlar qanchalik kuchli?</p><div class="seg">'+['Oson','O’rta','Qiyin'].map((t,d)=>`<button data-d="${d}" class="${d===D?'on':''}" style="font-size:15px">${t}</button>`).join('')+'</div>'+
+    G.map(g=>`<button class="btn" data-g="${g[0]}">${g[1]}<small>${g[2]}</small></button>`).join('')+
+    '<button class="btn alt" id="exit">Chiqish</button>';
+  panel.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{HC=+b.dataset.n;layout();panel.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x===b))});
+  panel.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{D=+b.dataset.d;panel.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b))});
+  panel.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>start(b.dataset.g));
+  document.getElementById('exit').onclick=showBye;
+  mid.classList.remove('hidden');
+}
+function showBye(){
+  panel.innerHTML='<h1>Xayr! 👋</h1><p>O’ynaganingiz uchun rahmat.</p><button class="btn alt" id="re">Qayta ochish</button>';
+  document.getElementById('re').onclick=showMenu;
+}
+function showResult(){
+  const s=scores.slice(0,N);stopAll();
+  zones.forEach(z=>z.classList.remove('wait','out','target'));
+  const max=Math.max(...s),w=s.map((v,i)=>v===max?i:-1).filter(i=>i>=0);
+  const t=w.length===1?zones[w[0]].querySelector('.name').textContent+' yutdi!':'Durang!';
+  panel.innerHTML=`<h1>${t}</h1><p>Hisob: ${s.join(' : ')}</p><button class="btn alt" id="again">Yana o’ynash</button><button class="btn alt" id="menu">Menyu</button>`;
+  document.getElementById('again').onclick=()=>start(mode);
+  document.getElementById('menu').onclick=showMenu;
+  mid.classList.remove('hidden');
+}
+back.onclick=showMenu;
+function timed(s){
+  timeLeft=s;timerEl.textContent=s+' s';timerEl.classList.remove('hidden');
+  tick=setInterval(()=>{timeLeft--;timerEl.textContent=timeLeft+' s';if(timeLeft<=0)showResult()},1000);
+}
+function start(m){
+  stopAll();mode=m;scores=[0,0,0,0];layout();render();
+  mid.classList.add('hidden');
+  let n=3;say(n);
+  const t=setInterval(()=>{
+    n--;
+    if(n>0)say(n);else if(n===0)say('Tayyor!');
+    else{clearInterval(t);say('');begin()}
+  },750);
+  tick=t;
+}
+function begin(){
+  running=true;back.classList.remove('hidden');
+  if(mode==='target'){act().forEach((z,i)=>{z.classList.add('target');moveDot(i)});timed(20)}
+  if(mode==='tap10')timed(10);
+  if(QZ.includes(mode)){app.classList.add('qm');act().forEach((z,i)=>newQ(i));timed(30)}
+  if(mode==='react'){round=0;nextRound()}
+  if(mode==='stop')startStop();
+  startBots();
+}
+function moveDot(i){
+  const z=zones[i],d=z.querySelector('.dot');
+  d.style.left=(6+Math.random()*Math.max(10,z.clientWidth-76))+'px';
+  d.style.top=(6+Math.random()*Math.max(10,z.clientHeight-76))+'px';
+}
+/* viktorina turlari */
+const COL=[['Qizil','#e03131'],['Ko’k','#1971c2'],['Yashil','#2f9e44'],['Sariq','#d9a400']];
+const EM=['🍎','🍌','🍇','🍓','🐶','🐱','🐸','🚗','⭐','🌙'];
+const GEN={
+ math(){const op=Math.random()<.5,a=r(2,15),b=r(2,12),A=op?a+b:a+b-b,c=op?a+b:a;const q=op?`${a}+${b}`:`${a+b}−${b}`;
+  const s=new Set([c]);while(s.size<3)s.add(Math.max(0,c+r(-4,4)));const o=shuf([...s]);return{q,o,c:o.indexOf(c)}},
+ stroop(){const w=r(0,3);let k=r(0,3);if(Math.random()<.8)while(k===w)k=r(0,3);
+  const ids=shuf([0,1,2,3].filter(x=>x!==k)).slice(0,2).concat(k),o=shuf(ids);return{q:COL[w][0],s:COL[k][1],o:o.map(x=>COL[x][0]),c:o.indexOf(k)}},
+ bigger(){const a=r(10,99);let b=r(10,99);while(b===a)b=r(10,99);return{q:'Qaysi katta?',o:[a,b],c:a>b?0:1}},
+ parity(){const n=r(1,99);return{q:n,o:['Juft','Toq'],c:n%2?1:0}},
+ odd(){const a=r(0,9);let b=r(0,9);while(b===a)b=r(0,9);const c=r(0,3);const o=[0,1,2,3].map(i=>EM[i===c?b:a]);return{q:'Boshqasi qaysi?',o,c}}
+};
+function newQ(i){
+  const g=GEN[mode](),z=zones[i],q=z.querySelector('.q'),o=z.querySelector('.opts');
+  z._g=g;q.textContent=g.q;q.style.color=g.s||'';q.style.fontSize=mode==='odd'?'20px':'30px';
+  o.innerHTML='';
+  g.o.forEach((t,k)=>{
+    const b=document.createElement('div');b.className='o';b.textContent=t;
+    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();answer(i,k)});
+    o.appendChild(b);
+  });
+}
+function answer(i,k){
+  if(!running)return;const z=zones[i];
+  scores[i]=Math.max(0,scores[i]+(k===z._g.c?1:-1));
+  z.classList.add('hit');setTimeout(()=>z.classList.remove('hit'),80);
+  render();newQ(i);
+}
+/* To’xtat */
+function startStop(){
+  app.classList.add('qm');att=[0,0,0,0];ph=[0,0,0,0].map(()=>Math.random()*6);
+  act().forEach(z=>{z.querySelector('.q').innerHTML='<div class="track"><b class="m"></b></div>';z.querySelector('.q').style.fontSize='22px';z._t=document.createTextNode('Bos!');z.querySelector('.q').appendChild(z._t)});
+  let last=performance.now();
+  const loop=t=>{
+    const dt=(t-last)/1000;last=t;
+    act().forEach((z,i)=>{if(att[i]<5){ph[i]+=dt*(2.2+att[i]*.9);z._p=.5+.5*Math.sin(ph[i]);z.querySelector('.m').style.left=z._p*100+'%'}});
+    if(running)raf=requestAnimationFrame(loop);
+  };
+  raf=requestAnimationFrame(loop);
+}
+/* Reaksiya */
+function nextRound(){
+  round++;
+  if(round>5){showResult();return}
+  locked=[false,false,false,false];goNow=false;roundDone=false;
+  act().forEach(z=>{z.classList.remove('out');z.classList.add('wait')});
+  say('Kuting… '+round+'/5',true);
+  tmo=setTimeout(()=>{
+    act().forEach(z=>z.classList.remove('wait'));
+    if(locked.slice(0,N).every(Boolean)){round--;nextRound();return}
+    goNow=true;say('BOS!');for(let i=HC;i<N;i++)B.push(setTimeout(()=>tapReact(i),[420,300,200][D]+Math.random()*450));
+  },2000+Math.random()*3000);
+}
+/* bosish hodisalari */
+const nm=i=>zones[i].querySelector('.name').textContent;
+function hitDot(i){if(!running||mode!=='target')return;scores[i]++;render();moveDot(i)}
+function tapCount(i){
+  if(!running)return;const z=zones[i];
+  scores[i]++;z.classList.add('hit');setTimeout(()=>z.classList.remove('hit'),60);
+  render(mode==='race'?40:0);
+  if(mode==='race'&&scores[i]>=40)showResult();
+}
+function tapReact(i){
+  if(!running||locked[i]||roundDone)return;
+  if(!goNow){locked[i]=true;scores[i]=Math.max(0,scores[i]-1);zones[i].classList.add('out');render();return}
+  goNow=false;roundDone=true;scores[i]++;render();
+  say(nm(i)+' birinchi!',true);
+  tmo=setTimeout(nextRound,1300);
+}
+function tapStop(i,fp){
+  const z=zones[i];
+  if(!running||att[i]>=5)return;
+  let p=fp;
+  if(p===undefined){const d=Math.abs(z._p-.5);p=d<.06?3:d<.15?2:d<.3?1:0}
+  scores[i]+=p;att[i]++;render();
+  z._t.textContent='+'+p+'  ('+att[i]+'/5)';
+  if(act().every((_,k)=>att[k]>=5)){running=false;tmo=setTimeout(showResult,900)}
+}
+zones.forEach((z,i)=>{
+  z.querySelector('.dot').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();hitDot(i)});
+  z.addEventListener('pointerdown',e=>{
+    e.preventDefault();
+    if(mode==='race'||mode==='tap10')tapCount(i);
+    else if(mode==='react')tapReact(i);
+    else if(mode==='stop')tapStop(i);
+  });
+});
+/* botlar */
+function botRun(fn,msf){
+  const step=()=>{if(!running)return;B.push(setTimeout(()=>{if(!running)return;fn();step()},msf()))};
+  step();
+}
+function startBots(){
+  for(let i=HC;i<N;i++){
+    const sk=[.4,.62,.82][D]+Math.random()*.12,sp=[.55,.9,1.25][D]+Math.random()*.2;
+    if(mode==='race'||mode==='tap10')botRun(()=>tapCount(i),()=>1000/(4+sp*3.5)*(.8+Math.random()*.4));
+    else if(mode==='target')botRun(()=>hitDot(i),()=>(550+Math.random()*450)/sp);
+    else if(QZ.includes(mode))botRun(()=>{const g=zones[i]._g;let k=g.c;if(Math.random()>sk){do k=r(0,g.o.length-1);while(k===g.c)}answer(i,k)},()=>(1700+Math.random()*1800)/sp);
+    else if(mode==='stop')botRun(()=>{const x=Math.random()+(D-1)*.15;tapStop(i,x<.2?0:x<.55?1:x<.85?2:3)},()=>1300+Math.random()*1100);
+  }
+}
+showMenu();
+</script>
+</body>
+</html>
